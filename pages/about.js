@@ -1,24 +1,13 @@
-import Head from "next/head";
-import Layout, { siteTitle } from "../components/layout";
-import utilStyles from "../styles/utils.module.css";
-
+import Link from 'next/link';
+import Layout, { SocialLinks } from '../components/layout';
+import { skills, exploring, site } from '../data/site.mjs';
 export default function About() {
-  return (
-    <Layout>
-      <Head>
-        <title>About - {siteTitle}</title>
-        <meta
-          name="description"
-          content="Learn more about me and my interests"
-        />
-      </Head>
-
-      <section className={utilStyles.headingMd}>
-        <h1 className={utilStyles.headingXl}>About Me</h1>
-        <p>
-          Welcome to my about page! This is where I'll share more about myself.
-        </p>
-      </section>
-    </Layout>
-  );
+  return <Layout title="About" description="Soumil Malhotra: pre-final-year Mathematics and Computing student at IIT Roorkee, SDSLabs developer, open-source contributor, and research co-author." path="/about/">
+    <header className="page-intro"><p className="eyebrow">The person behind the projects</p><h1>About me<span className="accent">.</span></h1><p>I’m Soumil, a pre-final-year BS-MS student at IIT Roorkee, majoring in Mathematics and Computing.</p></header>
+    <section className="detail-section"><h2>Building & understanding</h2><p>I’m interested in software engineering, backend systems, and machine learning—and in the mathematical and computational ideas behind them.</p><p>Through SDSLabs, I’ve worked on software products, explored neural network architectures, and contributed to engineering projects. StudyPortal has been a chance to work across features, backend design, and storage, with real student needs in mind.</p><p>Outside coursework, I experiment with programming projects and try to understand systems at a deeper level. Lately that includes building a ray tracer in C++ and exploring how AI agents can interact with software.</p></section>
+    <section className="detail-section"><h2>Research & open source</h2><p>I’m a co-author of a paper on training-free token compression for Vision Transformers, accepted at the GlobalSouthAI workshop at NeurIPS 2026. <Link href="/research/">Read the publication</Link>.</p><p>I’ve also contributed bug fixes and documentation to AOSSIE’s Monumento, including discovery-feed behavior and web sign-in setup. <a href="https://github.com/AOSSIE-Org/Monumento">View the repository</a>.</p></section>
+    <section className="home-section" aria-labelledby="skills-title"><h2 id="skills-title">Tools & foundations</h2><p className="muted">Technologies and ideas I’ve used in my projects.</p><dl className="skills-list">{skills.map((group) => <div key={group.label}><dt>{group.label}</dt><dd>{group.items.join(' · ')}</dd></div>)}</dl></section>
+    <section className="home-section exploring-section"><h2>Currently exploring</h2><p>Areas I’m learning about and experimenting with.</p><ul className="exploring-list">{exploring.map((item) => <li key={item}>{item}</li>)}</ul></section>
+    <section className="home-section"><h2>Find me online</h2><p>Take a look at my work, or get in touch through LinkedIn.</p><SocialLinks />{site.resume && <p><a className="action" href={site.resume} download="Soumil-Malhotra-Resume.pdf">Download resume (PDF)</a></p>}</section>
+  </Layout>;
 }

@@ -1,9 +1,9 @@
 {
   "private": true,
   "scripts": {
-    "build": "next build",
+    "build": "node scripts/generate-site-assets.mjs && next build",
     "dev": "next dev --turbopack",
-    "start": "next start"
+    "start": "node scripts/serve.mjs"
   },
   "dependencies": {
     "date-fns": "^2.29.3",

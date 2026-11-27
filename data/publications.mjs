@@ -1,0 +1,27 @@
+export const publications = [{
+  slug: 'prune-and-merge',
+  title: 'Prune-and-Merge: Training-Free Scaling of Vision Transformers',
+  workshopTitle: 'Scaling Vision Transformers Without Training: Prune-and-Merge Token Compression',
+  authors: ['Vatsal', 'Soumil Malhotra', 'Priyanshu Chahal', 'Sanjeev Kumar'],
+  role: 'Co-author',
+  venue: 'NeurIPS 2026 Workshop · GlobalSouthAI', year: '2026',
+  summary: 'A training-free approach to reducing the computational cost of Vision Transformers, combining token pruning and merging while studying prediction robustness.',
+  abstract: 'Vision Transformers are computationally expensive because attention compares pairs of tokens. Prune-and-Merge ViT reduces the token count in pretrained models without additional training. It first selects tokens using class attention, then merges similar remaining tokens. The study examines both efficiency and robustness on ViT and DeiT, including prediction stability under image transformations.',
+  contributions: [
+    { title: 'Prune, then merge', text: 'Class-attention pruning selects salient tokens; similarity-based merging compresses redundancy in the remaining sequence.' },
+    { title: 'Evaluate robustness', text: 'Relative Accuracy Drop (RAD) measures degradation under transformations. Prediction Flip Rate (PFR) measures prediction consistency.' },
+    { title: 'Work with pretrained models', text: 'The training-free framework is evaluated on off-the-shelf ViT and DeiT architectures.' },
+  ],
+  openreview: 'https://openreview.net/forum?id=ichdtBOO5A&noteId=7FISxEas3U',
+  workshop: 'https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/GlobalSouthAI',
+  arxiv: 'https://arxiv.org/abs/2610.18039', pdf: 'https://arxiv.org/pdf/2610.18039',
+  bibtex: `@misc{vatsal2026pruneandmerge,
+  title = {Prune-and-Merge: Training-Free Scaling of Vision Transformers},
+  author = {Vatsal and Soumil Malhotra and Priyanshu Chahal and Sanjeev Kumar},
+  year = {2026},
+  eprint = {2610.18039},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url = {https://arxiv.org/abs/2610.18039}
+}`,
+}];
